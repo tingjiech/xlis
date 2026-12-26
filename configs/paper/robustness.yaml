@@ -1,0 +1,15 @@
+# Robustness at 80 req/s on the conversation trace (Fig. 8).
+name: robustness
+defaults:
+  trace: conv
+  rate: 80
+  duration: 180
+studies:
+  - name: noise
+    grid: {noise: [0.0, 0.1, 0.2, 0.3, 0.5], seed: [0, 1], policy: [Compute-IA, XLIS]}
+  - name: network
+    grid: {network: [default, harsh], floor_fraction: 0.02, seed: [0, 1], policy: [HEFT-Solo, Compute-IA, Net-Aware, XLIS]}
+  - name: ewma
+    grid: {ewma: [0.1, 0.3, 0.6, 1.0], seed: [0, 1], policy: [XLIS]}
+  - name: mix
+    grid: {mix: zipf, seed: [0, 1], policy: [HEFT-Solo, Compute-IA, Net-Aware, XLIS]}

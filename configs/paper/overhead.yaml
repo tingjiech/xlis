@@ -1,0 +1,10 @@
+# Decision time when topology and load are scaled together (Table 7).
+name: overhead
+defaults:
+  trace: conv
+  rate: 60
+  duration: 60
+  seed: 0
+studies:
+  - name: overhead
+    grid: {scale: [1, 2, 4], policy: [HEFT-Solo, Compute-IA, XLIS]}

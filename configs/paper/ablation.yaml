@@ -1,0 +1,13 @@
+# One component of XLIS removed or replaced at a time (Fig. 6).
+name: ablation
+defaults:
+  trace: conv
+  duration: 180
+studies:
+  - name: ablation
+    grid:
+      rate: [80, 120]
+      seed: [0, 1, 2]
+      policy: [XLIS, w/o externality, w/o co-location gate, w/o early rejection, w/o EDF (FIFO), w/o network model,
+               w/o compute model, point-estimate gate, envelope planning, "predictor: Device-Mean",
+               "predictor: Additive-SP", XLIS-Oracle]

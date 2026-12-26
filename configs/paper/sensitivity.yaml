@@ -1,0 +1,17 @@
+# Sensitivity at 80 req/s on the conversation trace (Fig. 7).
+name: sensitivity
+defaults:
+  trace: conv
+  rate: 80
+  duration: 180
+studies:
+  - name: slo_scale
+    grid: {slo_scale: [2.0, 2.5, 3.0, 4.0, 5.0], seed: [0, 1], policy: [HEFT-Solo, Compute-IA, Net-Aware, XLIS]}
+  - name: mean_mbps
+    grid: {mean_mbps: [50, 100, 200, 400, 800], seed: [0, 1], policy: [HEFT-Solo, Compute-IA, Net-Aware, XLIS]}
+  - name: max_colocation
+    grid: {max_colocation: [2, 3, 4], seed: [0, 1], policy: [HEFT-Solo, Compute-IA, Net-Aware, XLIS]}
+  - name: externality
+    grid: {externality: [0.0, 0.25, 0.5, 1.0, 2.0, 4.0], seed: [0, 1], policy: [XLIS]}
+  - name: rho
+    grid: {rho: [0.1, 0.2, 0.3, 0.5, 0.7], seed: [0, 1], policy: [Compute-IA, XLIS]}

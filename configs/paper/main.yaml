@@ -1,0 +1,14 @@
+# End-to-end comparison on the Azure conversation and coding traces (Fig. 4, Fig. 5, Table 6, Table A1).
+name: main
+checkpoint: checkpoints/adaptivegate_xl.pt
+defaults:
+  duration: 180
+studies:
+  - name: main
+    grid:
+      trace: [conv, code]
+      rate: [20, 40, 60, 80, 100, 120]
+      seed: [0, 1, 2]
+      policy: [HEFT-Solo, Compute-IA, Net-Aware, AdaptiveGate-XL, CrossLayer-EFT, HACC-SPF, XLIS, XLIS-Oracle,
+               Edge-Only, Cloud-Only, JSQ]
+    save_requests: {rate: 80, seed: 0}
